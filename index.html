@@ -12,13 +12,16 @@
     <header>
         <h1 style="color: aqua">Project Portfolio</h1>
         <p style="color: aqua;">by Elias Vesanen</p>
-        <p>
-            I'm a Bachelor's student at Aalto University, majoring in Automation and Robotics with a minor in Space
-            Technology.<br>
-            In addition to studies, I spend my time experimenting with various projects related to
-            robotics and computer graphics.<br>
-            Here is a casual documentation describing my latest projects.
-        </p>
+        <div style="max-width: 600px; margin: 0 auto;">
+            <p>
+                I'm a Bachelor's student at Aalto University, majoring in Automation and Robotics with a minor in Space
+                Technology.
+            </p>
+            <p>
+                In addition to studies, I spend my time experimenting with various robotics and computer graphics
+                projects, most of which are presented here.
+            </p>
+        </div>
     </header>
 
     <main>
@@ -32,7 +35,8 @@
                 <div class="hidden-content">
                     <div>
                         <p>
-                            A two-wheeled robot that I designed, assembled and programmed during a summer break.
+                            A two-wheeled robot that I designed, built and programmed during a summer break from
+                            studies.
                             The bot uses a PID-controller with combined accelerometer and gyroscope data to stay in
                             balance. Tuning of the PID was done eyeballing, for the purpose of which I made a Tkinter
                             GUI application that is used to send the desired parameters to the microcontroller via
@@ -47,9 +51,8 @@
                         <p>
                             Two more cascading PID-controllers are used to control driving speed and heading angle,
                             which are requested from a remote control UI. Visible on the top is a small depth camera
-                            (8x8 time-of-flight sensor) that is, for now, used to stop movement before any collision.
-                            However, I'm exploring autonomous movement using that for obstacle detection
-                            and the accelerometer combined with a magnetometer for rough inertial mapping.
+                            (8x8 time-of-flight sensor) that is used to make the bot follow a person's hand that is kept
+                            in front of it.
                         </p>
                         <p>
                             Source code (MicroPython/c++) in
@@ -75,7 +78,7 @@
         <label>
             <section class="project-entry">
                 <input type="checkbox" class="toggle">
-                <h2>Remote-controlled Car with Lidar</h2>
+                <h2>Teleoperated Car with Lidar</h2>
                 <img src="media/b.jpg" alt="Car">
                 <div class="hidden-content">
                     <div>
@@ -86,14 +89,14 @@
                             <li>Tuomas Koponen</li>
                         </ul>
                         <p>
-                            We made this simple four-wheeled robot that is remotely controlled from a laptop as a
-                            university course project. The car scans its surroundings with a 2D Lidar sensor and sends
-                            the data via
-                            bluetooth to the controlling laptop where the environment is visualized as a point cloud.
-                            The aim with this approach is to enable controlling of the car even without direct line of
+                            We made this simple four-wheeled robot that is teleoperated from a laptop as a
+                            university course project. The car scans its surroundings with a 2D Lidar and sends
+                            the data via bluetooth to the controlling laptop,
+                            where the environment is visualized as a point cloud.
+                            The aim with this approach is to enable control of the car even without direct line of
                             sight. A 3D-printed hull holds together the lidar, a battery, motors for each wheel and an
                             ESP32 microcontroller. Initially the wireless communication was intended to be done via
-                            nRF24 radio modules as is marked on the circuit diagram, but we had some issues with them
+                            nRF24 radio modules, as is marked on the circuit diagram, but we had some issues with them
                             and ended up using bluetooth instead.
                         </p>
                         <p>
@@ -155,18 +158,18 @@
         <label>
             <section class="project-entry">
                 <input type="checkbox" class="toggle">
-                <h2>ASA Model Rocket Project</h2>
+                <h2>Model Rocket with ASA</h2>
                 <img src="media/c.jpg" alt="Rocket">
                 <div class="hidden-content">
                     <div>
                         <p>
                             Aalto Space Association (ASA) organized an introductory rocketry course where each
                             participant built and launched their own 50 cm tall model rocket. The rocket was powered
-                            with the lowest thrust class solid rocket motor and would have reached an altitude of about
-                            100 meters if it had ascended straight up. However, my rocket arced significantly so the
+                            with the lowest thrust class, solid fuel rocket motor and would have reached an altitude of
+                            about 100 meters, had it ascended straight up. However, my rocket arced significantly so the
                             final altitude was lower. The rocket is so light that it doesn't need an actual parachute
                             but instead this tinfoil slice is enough to slow it down for a safe landing.
-                            Having passed this course, I'm now qualified to fly model rockets of any scale.
+                            Having passed this course, I'm now qualified to fly model rockets on my own.
                         </p>
                     </div>
                     <div>
@@ -221,8 +224,8 @@
                 <div class="hidden-content">
                     <div>
                         <p>
-                            Some fictional planets that I created with Unreal Engine. Shaping and coloring of the
-                            terrain is done procedurally, that is they are derived from a combination of fractal noise
+                            Some fictional planets that I created in Unreal Engine. Shaping and coloring of the
+                            terrain is done procedurally, i.e. they are derived from a combination of fractal noise
                             signals. Only with this approach it becomes possible to have one-meter-scale details over
                             the whole planetary surface (an area of about 510 billion m&sup2;) without blowing up the
                             computer memory, since detail is only generated as needed around the camera. Floating point
@@ -232,10 +235,10 @@
                         </p>
                         <p>
                             Notably the whole thing, including N-Body simulation for celestial mechanics, runs in real
-                            time at 30 FPS (with some beefy hardware sure). This led me to also develop a simple
-                            rocket simulator to fly around in this solar system. The key trick here to enable a stable
-                            physics simulation is to use a non-inertial reference frame that is based near the focused
-                            vessel and moves along with it.
+                            time at 30 FPS (sure with some beefy hardware). This led me to also develop a simple
+                            rocket simulator to fly around in this solar system. The key trick there to enable a stable
+                            physics simulation is to use a non-inertial reference frame that is based near the camera
+                            and accelerates to keep up with it.
                         </p>
                     </div>
                     <video src="media/planets/Clip1.mp4" controls class="fill border"></video>
@@ -251,7 +254,7 @@
 
     <footer>
         <p><a href="https://github.com/eelivaan/eelivaan.github.io" target="_blank">GitHub</a></p>
-        <p>&copy; 2026 All rights reserved</p>
+        <p>&copy; 2026-2027 All rights reserved</p>
     </footer>
 
     <script src="script.js"></script>
